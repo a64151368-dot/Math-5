@@ -33,9 +33,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:700 30px/1.2 Caveat,cur
 .row .n{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 20px Rubik,sans-serif}
 .row .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .d{flex:none;font-size:23px;font-weight:500;color:#8a6c55}
-.row.done .t{text-decoration:line-through;text-decoration-thickness:3px;color:#9c8571}
-.row.done .n::after{content:"✓";position:absolute}
-.row.done .n{font-size:0}.row.done .n::after{font-size:24px}
+a.row{color:inherit;text-decoration:none}
+.row{cursor:default}.row:hover{background:none}
+a.row{cursor:pointer}a.row:hover{background:#f3e8d6}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(233,178,58,0)}50%{transform:scale(1.035);box-shadow:0 0 0 6px rgba(233,178,58,.35)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(233,178,58,.7)}50%{box-shadow:0 0 0 10px rgba(233,178,58,0)}}
+.row.pass{background:#fbe9b8;animation:pulse 2.2s ease-in-out infinite}
+.l .row.pass{transform-origin:right center}.r .row.pass{transform-origin:left center}
+.row.pass .n{animation:glow 2.2s ease-out infinite}
+.row .go{flex:none;font-size:26px;color:#7a5a43}
+.sf a{color:inherit;text-decoration:none;display:inline-block}
+.sf a.pass .b{display:inline-block;animation:pulse 2.2s ease-in-out infinite;transform-origin:right center;border-radius:16px;padding:0 14px;background:#fbe9b8}
 .row.hol{cursor:default;color:#2f6fa8}.row.hol:hover{background:none}
 .row .n.s{background:#fff;border:3px solid #2f6fa8;color:#2f6fa8;font-size:26px}
 .ov{position:absolute;text-align:center;font-size:34px}
@@ -104,7 +112,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:700 30px/1.2 Caveat,cur
 <svg class="ab" style="left:1340px;top:330px" width="120" height="160" viewBox="0 0 120 160"><polygon points="20,30 30,0 50,25" fill="#8a5a33"/><polygon points="100,30 90,0 70,25" fill="#8a5a33"/><ellipse cx="60" cy="90" rx="55" ry="68" fill="#8a5a33"/><ellipse cx="60" cy="110" rx="34" ry="42" fill="#f1dfc4"/><circle cx="38" cy="60" r="22" fill="#fff" stroke="#2a3d8f" stroke-width="5"/><circle cx="82" cy="60" r="22" fill="#fff" stroke="#2a3d8f" stroke-width="5"/><circle cx="40" cy="62" r="9" fill="#1d2440"/><circle cx="80" cy="62" r="9" fill="#1d2440"/><polygon points="52,78 68,78 60,92" fill="#f0a830"/><path d="M45 115q15 8 30 0M45 128q15 8 30 0" stroke="#c9a77d" stroke-width="3" fill="none"/></svg>
 
 <!-- start / finish -->
-<div class="sf" style="left:60px;width:640px;text-align:right"><div class="a">Чарівні ворота</div><div class="b">Старт</div></div>
+<div class="sf" style="left:60px;width:640px;text-align:right"><a class="pass" href="1%20misiia_podolannia_osvitnikh_vtrat_final.html" title="Перший урок: місія «Подолання освітніх втрат»"><div class="a">Чарівні ворота</div><div class="b">Старт</div></a></div>
 <div class="sf" style="left:2100px;width:640px"><div class="a">Зоряна вежа</div><div class="b">Фініш</div></div>
 <svg class="ab" style="left:120px;top:770px" width="2560" height="20"><path d="M-50 10 Q300 4 580 12" stroke="#6b4a33" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M1980 12 Q2300 4 2620 10" stroke="#6b4a33" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
 
@@ -117,7 +125,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:700 30px/1.2 Caveat,cur
 </div></div>
 <nav id="nav"><a href="index.html">← На головну</a><a href="karta.html">Карта предмета: весь курс →</a></nav>
 <div id="ui"><button id="zi" aria-label="Наблизити">+</button><button id="zo" aria-label="Віддалити">−</button><button id="zr" aria-label="Показати всю карту">↺</button></div>
-<div id="hint">коліщатко — наблизити · тягни — посунути · клік по заняттю — позначити пройденим</div>
+<div id="hint">коліщатко — наблизити · тягни — посунути · пройдені теми світяться — натисни, щоб відкрити</div>
 
 <script>
 {
@@ -125,9 +133,9 @@ const L=[
  {side:'l',top:40,col:'var(--c2)',sub:'Замок Чисел',ttl:'I. Натуральні числа',rows:[
   [1,'Натуральні числа. Нуль. Десятковий запис'],
   [2,'Порівняння чисел. Числові нерівності'],
-  [3,'Округлення натуральних чисел'],
-  [4,'Додавання. Властивості додавання'],
-  [5,'Віднімання. Властивості віднімання'],
+  [3,'Округлення натуральних чисел','https://canva.link/76roqafyoemrsdn'],
+  [4,'Дії з натуральними числами','https://canva.link/0wu2oxtugq6w131'],
+  [5,'Властивості додавання і віднімання'],
   [6,'Множення натуральних чисел']]},
  {side:'r',top:40,col:'var(--c4)',sub:'Зимова Долина Дій',ttl:'II. Дії, вирази, рівняння',rows:[
   [7,'Властивості множення'],
@@ -144,7 +152,7 @@ const L=[
   [17,'Координатний промінь. Шкала'],
   [18,'Лінійні та стовпчасті діаграми']]},
  {side:'l',top:950,col:'var(--c1)',sub:'Ліс Фігур',ttl:'IV. Фігури і логіка',rows:[
-  [19,'Кут. Види кутів'],
+  [19,'Кут. Види кутів','Snihova%20bytva%20kutiv.html'],
   [20,'Величина кута. Вимірювання і побудова'],
   [21,'Трикутник. Види трикутників. Периметр'],
   [22,'Прямокутник і квадрат. Рівність фігур'],
@@ -152,11 +160,11 @@ const L=[
   [24,'Комбінаторні та логічні задачі']]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let done={};try{done=JSON.parse(localStorage.getItem('m5wave1')||'{}')}catch(e){}
 document.getElementById('lands').innerHTML=L.map(g=>`<div class="land ${g.side}" style="top:${g.top}px">
  <div class="sub">${g.sub}</div><div class="ttl" style="color:${g.col}">${g.ttl}</div><div class="rule"></div>
  <div class="rows">${g.rows.map(r=>typeof r[0]==='number'
-  ?`<div class="row${done[r[0]]?' done':''}" data-n="${r[0]}" title="${esc(r[1])}"><span class="n" style="background:${g.col};position:relative">${r[0]}</span><span class="t">${esc(r[1])}</span></div>`
+  ?(r[2]?`<a class="row pass" href="${esc(r[2])}"${/^https?:/.test(r[2])?' target="_blank" rel="noopener"':''} title="${esc(r[1])} — відкрити"><span class="n" style="background:${g.col}">${r[0]}</span><span class="t">${esc(r[1])}</span><span class="go">▶</span></a>`
+      :`<div class="row" title="${esc(r[1])}"><span class="n" style="background:${g.col}">${r[0]}</span><span class="t">${esc(r[1])}</span></div>`)
   :`<div class="row hol"><span class="n s">${r[0]}</span><span class="t">${r[1]}</span></div>`).join('')}</div></div>`).join('');
 
 const vp=document.getElementById('vp'),cv=document.getElementById('cv'),W=2800,H=1660;
@@ -172,7 +180,7 @@ vp.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev
  if(!pd)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));x=pd.ox+dx;y=pd.oy+dy;ap()});
 const up=e=>{pts.delete(e.pointerId);if(!pts.size){pd=null;vp.classList.remove('drag')}};
 vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
-cv.addEventListener('click',e=>{if(moved>6)return;const r=e.target.closest('.row[data-n]');if(!r)return;const n=r.dataset.n;done[n]=!done[n];r.classList.toggle('done',done[n]);try{localStorage.setItem('m5wave1',JSON.stringify(done))}catch(_){}});
+cv.addEventListener('click',e=>{if(moved>6&&e.target.closest('a'))e.preventDefault()},true);
 document.getElementById('zi').onclick=()=>zoom(1.25);
 document.getElementById('zo').onclick=()=>zoom(0.8);
 document.getElementById('zr').onclick=fit;
